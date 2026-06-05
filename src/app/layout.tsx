@@ -5,6 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Rupesh Agarwal — Full-Stack Engineer",
   description: "Portfolio of Rupesh Agarwal — specialised in high-performance web architecture, real-time systems, and cinematic web experiences.",
+  creator: "Rupesh Agarwal",
 };
 
 export default function RootLayout({
