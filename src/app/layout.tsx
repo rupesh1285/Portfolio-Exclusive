@@ -1,29 +1,30 @@
-/* eslint-disable @next/next/no-page-custom-font */
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Cinzel, Cormorant_Garamond, DM_Mono, DM_Sans } from "next/font/google";
 import "./globals.css";
 
+const cinzel = Cinzel({ subsets: ["latin"], variable: "--font-cinzel" });
+const sans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono" });
+const serif = Cormorant_Garamond({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-cormorant" });
+
+const title = "Rupesh Agarwal: AI and full-stack developer";
+const description =
+  "I build AI systems and measure where they break. RAG pipelines, prompt-injection detection, LLM evaluation and full-stack web apps.";
+
 export const metadata: Metadata = {
-  title: "Rupesh Agarwal — Full-Stack Engineer",
-  description: "Portfolio of Rupesh Agarwal — specialised in high-performance web architecture, real-time systems, and cinematic web experiences.",
+  title,
+  description,
   creator: "Rupesh Agarwal",
+  openGraph: { title, description, type: "website", siteName: "Rupesh Agarwal" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: "#050505" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // The suppressHydrationWarning stops browser extensions from crashing your Next.js app
-    <html lang="en" suppressHydrationWarning> 
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    // Browser extensions add attributes to <html>; suppressHydrationWarning ignores them
+    <html lang="en" suppressHydrationWarning className={`${cinzel.variable} ${sans.variable} ${mono.variable} ${serif.variable}`}>
       <body>{children}</body>
     </html>
   );
